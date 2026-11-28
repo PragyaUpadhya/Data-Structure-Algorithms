@@ -1,0 +1,33 @@
+
+class Solution {
+public:
+    long long mod = 1e9 + 7;
+
+    long long power(long long a, long long b) {
+        long long res = 1;
+
+        while (b > 0) {
+            if (b % 2 == 1) {
+                res = (__int128)res * a % mod;
+            }
+
+            a = (__int128)a * a % mod;
+            b /= 2;
+        }
+
+        return res;
+    }
+
+    int minNonZeroProduct(int p) {
+        if (p == 1) return 1;
+
+        long long maxVal = (1LL << p) - 1;
+        long long secondMax = maxVal - 1;
+        long long exp = (1LL << (p - 1)) - 1;
+
+        long long ans = power(secondMax, exp);
+        ans = (__int128)ans * (maxVal % mod) % mod;
+
+        return ans;
+    }
+};
