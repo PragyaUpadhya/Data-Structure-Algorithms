@@ -1,0 +1,29 @@
+class Solution {
+public:
+    int findTheLongestBalancedSubstring(string s) {
+        int ans = 0;
+        int n = s.size();
+
+        for (int i = 0; i < n; i++) {
+            if (s[i] == '0') {
+                int zero = 0, one = 0;
+                int j = i;
+
+                while (j < n && s[j] == '0') {
+                    zero++;
+                    j++;
+                }
+
+                while (j < n && s[j] == '1') {
+                    one++;
+                    j++;
+                }
+
+                ans = max(ans, 2 * min(zero, one));
+                i = j - 1;
+            }
+        }
+
+        return ans;
+    }
+};
