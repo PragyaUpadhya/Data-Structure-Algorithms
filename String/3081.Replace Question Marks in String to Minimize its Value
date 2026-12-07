@@ -1,0 +1,41 @@
+class Solution {
+public:
+    string minimizeStringValue(string s) {
+        vector<int> freq(26, 0);
+
+        for (char c : s) {
+            if (c != '?') {
+                freq[c - 'a']++;
+            }
+        }
+
+        vector<char> added;
+
+        for (char &c : s) {
+            if (c == '?') {
+                int idx = 0;
+
+                for (int i = 1; i < 26; i++) {
+                    if (freq[i] < freq[idx]) {
+                        idx = i;
+                    }
+                }
+
+                added.push_back('a' + idx);
+                freq[idx]++;
+            }
+        }
+
+        sort(added.begin(), added.end());
+
+        int j = 0;
+
+        for (char &c : s) {
+            if (c == '?') {
+                c = added[j++];
+            }
+        }
+
+        return s;
+    }
+};
