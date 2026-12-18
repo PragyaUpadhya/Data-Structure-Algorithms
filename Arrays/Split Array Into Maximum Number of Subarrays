@@ -1,0 +1,26 @@
+class Solution {
+public:
+    int maxSubarrays(vector<int>& nums) {
+        int total = nums[0];
+
+        for (int i = 1; i < nums.size(); i++) {
+            total &= nums[i];
+        }
+
+        if (total != 0) return 1;
+
+        int ans = 0;
+        int curr = -1;
+
+        for (int x : nums) {
+            curr &= x;
+
+            if (curr == 0) {
+                ans++;
+                curr = -1;
+            }
+        }
+
+        return ans;
+    }
+};
